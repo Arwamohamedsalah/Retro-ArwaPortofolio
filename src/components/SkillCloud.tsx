@@ -125,25 +125,24 @@ export function SkillCloud({ skills }: { skills: readonly string[] }) {
   return (
     <div
       ref={hostRef}
-      className="relative h-[320px] w-full overflow-hidden rounded-2xl border"
+      className="relative h-[320px] w-full overflow-hidden rounded-[28px]"
       style={{
-        borderColor: "var(--border)",
+        border: "1px solid rgba(109,76,56,0.12)",
         background:
-          "radial-gradient(700px 300px at 20% 0%, rgba(212,175,55,0.10), transparent 55%), rgba(255,255,255,0.02)",
+          "radial-gradient(700px 300px at 20% 0%, rgba(237,183,137,0.55), transparent 55%), #fff6ea",
       }}
     >
-      <div className="absolute inset-0 lux-noise opacity-90" aria-hidden="true" />
+      <div className="absolute inset-0 opacity-0" aria-hidden="true" />
       {seeded.map((label) => (
         <div
           key={label}
           data-bubble
           className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full px-4 py-2 text-[12px] tracking-wide"
           style={{
-            border: "1px solid rgba(212,175,55,0.35)",
-            background: "rgba(0,0,0,0.35)",
-            boxShadow: "0 0 26px rgba(212,175,55,0.10)",
-            fontFamily: "var(--font-tech)",
-            color: "rgba(244,244,245,0.92)",
+            border: "1px solid rgba(109,76,56,0.14)",
+            background: "#edb789",
+            boxShadow: "0 10px 24px rgba(109,76,56,0.12)",
+            color: "var(--brown)",
             backdropFilter: "blur(10px)",
             userSelect: "none",
           }}
@@ -151,7 +150,7 @@ export function SkillCloud({ skills }: { skills: readonly string[] }) {
           {label}
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-xs text-zinc-400">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-xs text-[var(--tan)]">
         Move your cursor — skills react in real-time.
       </div>
     </div>

@@ -80,18 +80,18 @@ export function CustomCursor() {
         ref={dotRef}
         className="pointer-events-none fixed left-0 top-0 z-[80] h-1.5 w-1.5 rounded-full"
         style={{
-          background: "var(--gold)",
-          boxShadow: "0 0 18px rgba(212,175,55,0.55)",
+          background: "var(--brown)",
+          boxShadow: "0 0 18px rgba(109,76,56,0.35)",
         }}
       />
       <div
         ref={ringRef}
         className="pointer-events-none fixed left-0 top-0 z-[79] h-[34px] w-[34px] rounded-full"
         style={{
-          border: "1px solid rgba(212,175,55,0.85)",
+          border: "1px solid rgba(109,76,56,0.55)",
           boxShadow:
-            "0 0 26px rgba(212,175,55,0.22), inset 0 0 18px rgba(212,175,55,0.14)",
-          background: "rgba(212,175,55,0.04)",
+            "0 0 20px rgba(237,183,137,0.45), inset 0 0 12px rgba(237,183,137,0.35)",
+          background: "rgba(252,218,183,0.35)",
           backdropFilter: "blur(6px)",
         }}
       />

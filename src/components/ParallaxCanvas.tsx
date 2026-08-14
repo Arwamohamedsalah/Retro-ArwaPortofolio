@@ -86,17 +86,16 @@ export function ParallaxCanvas() {
         const py = o.y + my * 18 * o.depth - (scroll * 0.06 * o.depth) % (s.h + 240);
 
         const grad = ctx.createRadialGradient(px, py, 0, px, py, o.r);
-        grad.addColorStop(0, "rgba(212,175,55,0.10)");
-        grad.addColorStop(0.5, "rgba(212,175,55,0.04)");
-        grad.addColorStop(1, "rgba(0,0,0,0)");
+        grad.addColorStop(0, "rgba(237,183,137,0.45)");
+        grad.addColorStop(0.5, "rgba(160,120,90,0.12)");
+        grad.addColorStop(1, "rgba(252,218,183,0)");
 
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(px, py, o.r, 0, Math.PI * 2);
         ctx.fill();
 
-        // a thin metallic line for "archive" vibe
-        ctx.strokeStyle = "rgba(212,175,55,0.10)";
+        ctx.strokeStyle = "rgba(109,76,56,0.08)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(px - o.r * 0.6, py + o.r * 0.25);

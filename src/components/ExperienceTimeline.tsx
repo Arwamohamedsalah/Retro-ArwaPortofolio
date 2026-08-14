@@ -46,9 +46,7 @@ export function ExperienceTimeline({ items }: { items: readonly Experience[] }) 
           ref={lineRef}
           className="h-full w-px"
           style={{
-            background:
-              "linear-gradient(to bottom, rgba(212,175,55,0.95), rgba(212,175,55,0.10))",
-            boxShadow: "0 0 26px rgba(212,175,55,0.25)",
+            background: "linear-gradient(to bottom, #6d4c38, #edb789)",
           }}
         />
       </div>
@@ -65,25 +63,22 @@ export function ExperienceTimeline({ items }: { items: readonly Experience[] }) 
             viewport={{ once: true, margin: "-10% 0px -20% 0px" }}
           >
             <div
-              className="absolute left-0 top-1 h-2.5 w-2.5 -translate-x-[34px] rounded-full"
-              style={{
-                background: "var(--gold)",
-                boxShadow: "0 0 18px rgba(212,175,55,0.45)",
-              }}
+              className="absolute left-0 top-1 h-2.5 w-2.5 -translate-x-[34px] rounded-full bg-[var(--brown)]"
               aria-hidden="true"
             />
-            <div
-              className="text-[11px] tracking-[0.28em] text-zinc-400"
-              style={{ fontFamily: "var(--font-tech)" }}
-            >
+            <div className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--tan)]">
               {it.period}
             </div>
-            <div className="mt-2 text-lg font-semibold text-zinc-50">{it.title}</div>
-            <div className="mt-2 text-sm leading-6 text-zinc-300">{it.description}</div>
+            <div
+              className="mt-2 text-lg font-semibold text-[var(--brown)]"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              {it.title}
+            </div>
+            <div className="mt-2 text-sm leading-6 text-[var(--tan)]">{it.description}</div>
           </Motion.li>
         ))}
       </ol>
     </div>
   );
 }
-
