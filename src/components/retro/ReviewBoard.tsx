@@ -52,13 +52,13 @@ export function ReviewBoard() {
                 </p>
                 <p
                   dir="auto"
-                  className="mt-3 text-base leading-7"
+                  className="mt-3 break-words text-base leading-7"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
                   {review.quote}
                 </p>
                 <p
-                  className="mt-5 text-[12px] font-semibold tracking-[0.08em]"
+                  className="mt-5 break-words text-[12px] font-semibold tracking-[0.08em]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   — {review.name}

@@ -84,30 +84,33 @@ function Meta({
   tags: readonly string[];
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <div
-        className={`inline-block border-2 border-[var(--ink)] px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${badgeClass}`}
+        className={`inline-block max-w-full border-2 border-[var(--ink)] px-2 py-1 text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] ${badgeClass}`}
         style={{ fontFamily: "var(--font-mono)" }}
       >
         {badge}
       </div>
       {type ? (
-        <p className="mt-3 text-sm text-[var(--ink-soft)]">{type}</p>
+        <p className="mt-3 break-words text-sm text-[var(--ink-soft)]">{type}</p>
       ) : null}
       <h3
-        className={`${type ? "mt-2" : "mt-4"} text-3xl font-extrabold leading-[1.05] md:text-4xl`}
+        className={`${type ? "mt-2" : "mt-4"} break-words text-2xl font-extrabold leading-[1.05] sm:text-3xl md:text-4xl`}
         style={{ fontFamily: "var(--font-display)" }}
       >
         {name}
       </h3>
-      <p className="mt-4 max-w-[46ch] text-base leading-7" style={{ fontFamily: "var(--font-serif)" }}>
+      <p
+        className="mt-4 max-w-[46ch] break-words text-base leading-7"
+        style={{ fontFamily: "var(--font-serif)" }}
+      >
         {highlight}
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
         {tags.map((t) => (
           <span
             key={t}
-            className="border border-[var(--ink)] px-2 py-1 text-[10px] uppercase tracking-[0.12em]"
+            className="max-w-full break-words border border-[var(--ink)] px-2 py-1 text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.12em]"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             {t}
@@ -156,7 +159,7 @@ export function ProjectMagazine() {
                   </div>
                 </div>
                 <div
-                  className={`${tall ? "md:col-span-12" : reverse ? "md:col-span-7 md:order-1" : "md:col-span-5"} flex flex-col justify-between p-6 md:p-8`}
+                  className={`${tall ? "md:col-span-12" : reverse ? "md:col-span-7 md:order-1" : "md:col-span-5"} flex min-w-0 flex-col justify-between p-5 sm:p-6 md:p-8`}
                 >
                   <Meta
                     badge="Client project"
@@ -247,7 +250,7 @@ export function ProjectMagazine() {
                       </div>
                     </div>
                     <div
-                      className={`${reverse ? "md:col-span-7 md:order-1" : "md:col-span-5"} flex flex-col justify-between p-6 md:p-8`}
+                      className={`${reverse ? "md:col-span-7 md:order-1" : "md:col-span-5"} flex min-w-0 flex-col justify-between p-5 sm:p-6 md:p-8`}
                     >
                       <Meta
                         badge="Personal project"
@@ -295,7 +298,7 @@ export function ProjectMagazine() {
               <Link
                 href={`/projects/${cs.slug}`}
                 data-cursor="stick"
-                className="group relative block overflow-hidden border-2 border-[var(--ink)] bg-[var(--paper)] p-5 shadow-[5px_5px_0_var(--ink)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg] hover:bg-[var(--pink)]"
+                className="group relative block min-w-0 overflow-hidden border-2 border-[var(--ink)] bg-[var(--paper)] p-4 shadow-[5px_5px_0_var(--ink)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg] hover:bg-[var(--pink)] sm:p-5"
               >
                 <div
                   className="text-[10px] uppercase tracking-[0.18em]"
@@ -304,12 +307,12 @@ export function ProjectMagazine() {
                   CASE {String(i + 1).padStart(2, "0")}
                 </div>
                 <h3
-                  className="mt-3 text-2xl font-extrabold leading-tight"
+                  className="mt-3 break-words text-xl font-extrabold leading-tight sm:text-2xl"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {cs.name}
                 </h3>
-                <p className="mt-3 text-sm leading-6">{cs.description}</p>
+                <p className="mt-3 break-words text-sm leading-6">{cs.description}</p>
               </Link>
             </Motion.div>
           ))}

@@ -56,17 +56,17 @@ export function VintageWindow({
         onPointerUp={() => {
           drag.current.on = false;
         }}
-        className="window-titlebar flex items-center justify-between px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--paper)]"
+        className="window-titlebar flex items-center justify-between gap-2 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--paper)]"
         style={{ fontFamily: "var(--font-mono)" }}
       >
-        <span>{title}</span>
-        <span className="flex gap-1">
+        <span className="min-w-0 truncate">{title}</span>
+        <span className="flex shrink-0 gap-1">
           <i className="block h-2.5 w-2.5 bg-[var(--paper)]" />
           <i className="block h-2.5 w-2.5 bg-[var(--crt)]" />
           <i className="block h-2.5 w-2.5 bg-[var(--pink)]" />
         </span>
       </div>
-      <div className="p-4">{children}</div>
+      <div className="min-w-0 break-words p-4">{children}</div>
     </div>
   );
 }

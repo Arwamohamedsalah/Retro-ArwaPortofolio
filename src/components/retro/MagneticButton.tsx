@@ -48,10 +48,10 @@ export function MagneticButton({
       data-cursor="stick"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className={`inline-flex items-center gap-2 border-2 border-[var(--ink)] px-5 py-3 text-[11px] font-semibold shadow-[4px_4px_0_var(--ink)] transition-transform duration-150 ${preserveCase ? "normal-case tracking-[0.04em]" : "uppercase tracking-[0.16em]"} ${bg}`}
+      className={`inline-flex max-w-full items-center gap-2 border-2 border-[var(--ink)] px-4 py-3 text-[10px] font-semibold shadow-[4px_4px_0_var(--ink)] transition-transform duration-150 sm:px-5 sm:text-[11px] ${preserveCase ? "normal-case tracking-[0.04em]" : "uppercase tracking-[0.12em] sm:tracking-[0.16em]"} ${bg}`}
       style={{ fontFamily: "var(--font-mono)" }}
     >
-      {children}
+      <span className="min-w-0 break-all">{children}</span>
     </a>
   );
 }

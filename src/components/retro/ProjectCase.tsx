@@ -34,13 +34,13 @@ export function ProjectCase({ project }: { project: OwnProject }) {
             PROJECT.EXE / {project.year}
           </p>
           <h1
-            className="mt-3 max-w-[18ch] text-4xl font-extrabold leading-[0.95] md:text-6xl"
+            className="mt-3 break-words text-3xl font-extrabold leading-[0.95] sm:text-4xl md:max-w-[18ch] md:text-6xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {project.name}
           </h1>
           <p
-            className="mt-4 text-lg text-[var(--ink-soft)] md:text-xl"
+            className="mt-4 break-words text-base leading-7 text-[var(--ink-soft)] md:text-xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {project.role} · {project.type}
