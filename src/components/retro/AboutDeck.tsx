@@ -6,9 +6,9 @@ import { VintageWindow } from "@/components/retro/VintageWindow";
 
 const stats = [
   ["02", "Years freelance"],
-  ["11+", "Shipped products"],
+  ["12+", "Shipped products"],
   ["03", "ITI tracks"],
-  ["10", "UX case studies"],
+  ["05", "UX case studies"],
 ];
 
 export function AboutDeck() {

@@ -1,7 +1,16 @@
 import Link from "next/link";
 import { RetroNav } from "@/components/retro/RetroNav";
 import { VintageWindow } from "@/components/retro/VintageWindow";
+import { MagneticButton } from "@/components/retro/MagneticButton";
 import type { OwnProject } from "@/lib/data";
+
+function liveLabel(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 export function ProjectCase({ project }: { project: OwnProject }) {
   return (
@@ -10,12 +19,12 @@ export function ProjectCase({ project }: { project: OwnProject }) {
       <main className="px-4 pb-20 pt-20 md:px-8 md:pt-24 lg:pt-28">
         <div className="mx-auto max-w-[1100px]">
           <Link
-            href="/#personal"
+            href="/#work"
             data-cursor="stick"
             className="inline-flex border-2 border-[var(--ink)] bg-[var(--paper)] px-3 py-2 text-[10px] uppercase tracking-[0.16em] shadow-[3px_3px_0_var(--ink)]"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            ← Back to personal projects
+            ← Back
           </Link>
 
           <p
@@ -36,6 +45,14 @@ export function ProjectCase({ project }: { project: OwnProject }) {
           >
             {project.role} · {project.type}
           </p>
+
+          {project.liveUrl ? (
+            <div className="mt-6">
+              <MagneticButton href={project.liveUrl} variant="green">
+                Visit live site
+              </MagneticButton>
+            </div>
+          ) : null}
 
           <div className="mt-10 grid gap-5 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -97,6 +114,20 @@ export function ProjectCase({ project }: { project: OwnProject }) {
                     <div className="text-[10px] uppercase tracking-[0.16em] opacity-70">Type</div>
                     <div className="mt-1 text-lg font-semibold">{project.type}</div>
                   </div>
+                  {project.liveUrl ? (
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.16em] opacity-70">Live</div>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-cursor="stick"
+                        className="mt-1 inline-block text-lg font-semibold underline decoration-2 underline-offset-4"
+                      >
+                        {liveLabel(project.liveUrl)}
+                      </a>
+                    </div>
+                  ) : null}
                 </div>
               </VintageWindow>
             </div>
